@@ -17,7 +17,9 @@ REST API for GroceryList application.
 
 ## Run
 1-> git clone https://github.com/Mahmoudzarea/grocerylist-backend.git
+
 2-> cd grocerylist-backend
+
 3-> CREATE DATABASE test
 4-> Configure Database Connection 
     (src/main/resources/application.properties) => spring.datasource.url=jdbc:mysql://localhost:3306/test
