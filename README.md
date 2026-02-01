@@ -1,3 +1,5 @@
+<img width="844" height="967" alt="image" src="https://github.com/user-attachments/assets/dc3c60be-6d30-4d58-86cd-09698a00eb02" />
+
 # GroceryList Backend (Spring Boot)
 
 REST API for GroceryList application.
