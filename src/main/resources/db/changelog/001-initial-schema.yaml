@@ -1,0 +1,289 @@
+databaseChangeLog:
+- changeSet:
+    id: 1769662961243-1
+    author: ITG (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            autoIncrement: true
+            constraints:
+              nullable: false
+              primaryKey: true
+            name: id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+            name: external_id
+            type: VARCHAR(80)
+        - column:
+            name: source
+            type: VARCHAR(50)
+        - column:
+            constraints:
+              nullable: false
+            name: name
+            type: VARCHAR(255)
+        - column:
+            name: category
+            type: VARCHAR(120)
+        - column:
+            name: brand
+            type: VARCHAR(120)
+        - column:
+            name: estimated_price
+            type: DECIMAL(10, 2)
+        - column:
+            name: calories
+            type: DOUBLE
+        - column:
+            name: nutrients_json
+            type: JSON
+        - column:
+            name: image_url
+            type: VARCHAR(500)
+        - column:
+            constraints:
+              nullable: false
+            defaultValueNumeric: 1
+            name: approved
+            type: BIT(1)
+        - column:
+            name: added_by
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+            defaultValueComputed: CURRENT_TIMESTAMP
+            name: added_at
+            type: timestamp
+        tableName: grocery_items
+- changeSet:
+    id: 1769662961243-2
+    author: ITG (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            autoIncrement: true
+            constraints:
+              nullable: false
+              primaryKey: true
+            name: id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+              unique: true
+            name: name
+            type: VARCHAR(30)
+        tableName: roles
+- changeSet:
+    id: 1769662961243-3
+    author: ITG (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            autoIncrement: true
+            constraints:
+              nullable: false
+              primaryKey: true
+            name: id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+            name: shopping_list_id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+            name: grocery_item_id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+            defaultValueNumeric: 1
+            name: quantity
+            type: INT
+        tableName: shopping_list_items
+- changeSet:
+    id: 1769662961243-4
+    author: ITG (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            autoIncrement: true
+            constraints:
+              nullable: false
+              primaryKey: true
+            name: id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+            name: user_id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+            name: name
+            type: VARCHAR(120)
+        - column:
+            constraints:
+              nullable: false
+            defaultValueComputed: CURRENT_TIMESTAMP
+            name: created_at
+            type: timestamp
+        tableName: shopping_lists
+- changeSet:
+    id: 1769662961243-5
+    author: ITG (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+            name: user_id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+              primaryKey: true
+            name: role_id
+            type: BIGINT
+        tableName: user_roles
+- changeSet:
+    id: 1769662961243-6
+    author: ITG (generated)
+    changes:
+    - createTable:
+        columns:
+        - column:
+            autoIncrement: true
+            constraints:
+              nullable: false
+              primaryKey: true
+            name: id
+            type: BIGINT
+        - column:
+            constraints:
+              nullable: false
+              unique: true
+            name: username
+            type: VARCHAR(60)
+        - column:
+            constraints:
+              unique: true
+            name: email
+            type: VARCHAR(120)
+        - column:
+            constraints:
+              nullable: false
+            name: password_hash
+            type: VARCHAR(255)
+        - column:
+            constraints:
+              nullable: false
+            defaultValueNumeric: 1
+            name: enabled
+            type: BIT(1)
+        - column:
+            constraints:
+              nullable: false
+            defaultValueComputed: CURRENT_TIMESTAMP
+            name: created_at
+            type: timestamp
+        - column:
+            defaultValueComputed: null on update CURRENT_TIMESTAMP
+            name: updated_at
+            type: timestamp
+        tableName: users
+- changeSet:
+    id: 1769662961243-7
+    author: ITG (generated)
+    changes:
+    - addUniqueConstraint:
+        columnNames: shopping_list_id, grocery_item_id
+        constraintName: uq_list_item
+        tableName: shopping_list_items
+- changeSet:
+    id: 1769662961243-8
+    author: ITG (generated)
+    changes:
+    - addUniqueConstraint:
+        columnNames: source, external_id
+        constraintName: uq_source_external
+        tableName: grocery_items
+- changeSet:
+    id: 1769662961243-9
+    author: ITG (generated)
+    changes:
+    - createIndex:
+        associatedWith: ''
+        columns:
+        - column:
+            name: added_by
+        indexName: FK5ym1qgcal8cu1glh5cmp8kckm
+        tableName: grocery_items
+- changeSet:
+    id: 1769662961243-10
+    author: ITG (generated)
+    changes:
+    - createIndex:
+        associatedWith: ''
+        columns:
+        - column:
+            name: grocery_item_id
+        indexName: FKglek1cw7d6nyen9mju49gyyti
+        tableName: shopping_list_items
+- changeSet:
+    id: 1769662961243-11
+    author: ITG (generated)
+    changes:
+    - createIndex:
+        associatedWith: ''
+        columns:
+        - column:
+            name: role_id
+        indexName: FKh8ciramu9cc9q3qcqiv4ue8a6
+        tableName: user_roles
+- changeSet:
+    id: 1769662961243-12
+    author: ITG (generated)
+    changes:
+    - createIndex:
+        associatedWith: ''
+        columns:
+        - column:
+            name: category
+        indexName: idx_grocery_category
+        tableName: grocery_items
+- changeSet:
+    id: 1769662961243-13
+    author: ITG (generated)
+    changes:
+    - createIndex:
+        associatedWith: ''
+        columns:
+        - column:
+            name: name
+        indexName: idx_grocery_name
+        tableName: grocery_items
+- changeSet:
+    id: 1769662961243-14
+    author: ITG (generated)
+    changes:
+    - createIndex:
+        associatedWith: ''
+        columns:
+        - column:
+            name: user_id
+        indexName: idx_list_user
+        tableName: shopping_lists
+
