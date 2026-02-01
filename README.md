@@ -21,13 +21,18 @@ REST API for GroceryList application.
 2-> cd grocerylist-backend
 
 3-> CREATE DATABASE test
+
 4-> Configure Database Connection 
     (src/main/resources/application.properties) => spring.datasource.url=jdbc:mysql://localhost:3306/test
                                                    spring.datasource.username=root
                                                    spring.datasource.password=
+                                                   
 5-> Database Migration (Liquibase) => src/main/resources/db/changelog/db.changelog-master.yaml
+
 6-> Run the Application  => mvnw.cmd spring-boot:run
+
 7-> you will get the local server => http://localhost:8080 
+
 8-> On startup, the application automatically creates (Admin  , user , roles ) this is handled by DataSeeder.java
 
 admin credentials => (username:admin,password:admin123)
